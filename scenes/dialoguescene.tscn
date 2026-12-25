@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3 uid="uid://1rckdql81xq6"]
+
+[ext_resource type="Script" uid="uid://d2wfrfsb25yn6" path="res://scenes/dialoguescene.gd" id="1_kcu22"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_cjbdp"]
+[ext_resource type="Texture2D" uid="uid://c8ij4ljmc3730" path="res://assets/artAssets/Textbox.png" id="2_kcu22"]
+[ext_resource type="Texture2D" uid="uid://bbbfpgh1rlpkf" path="res://assets/otherAssets/Ali.png" id="4_d2ywx"]
+[ext_resource type="Texture2D" uid="uid://cljo811pgcwjf" path="res://assets/otherAssets/Normal Person.png" id="5_8km1n"]
+
+[node name="Dialoguescene" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_kcu22")
+
+[node name="Dialoguebox" type="Sprite2D" parent="."]
+scale = Vector2(1.2, 0.952)
+texture = ExtResource("2_kcu22")
+centered = false
+offset = Vector2(-170, 0)
+
+[node name="Innerbox" type="Node2D" parent="Dialoguebox"]
+
+[node name="DialogueName ALY" type="Label" parent="Dialoguebox/Innerbox"]
+offset_left = 457.5
+offset_top = 591.38654
+offset_right = 549.5
+offset_bottom = 698.38654
+theme_override_fonts/font = ExtResource("2_cjbdp")
+theme_override_font_sizes/font_size = 78
+text = "Aly"
+
+[node name="DialogueName NormaPerson543l" type="Label" parent="Dialoguebox/Innerbox"]
+offset_left = 280.0
+offset_top = 587.1849
+offset_right = 776.0
+offset_bottom = 694.1849
+theme_override_fonts/font = ExtResource("2_cjbdp")
+theme_override_font_sizes/font_size = 78
+text = "Normalperson543"
+
+[node name="DialogueText" type="Label" parent="Dialoguebox/Innerbox"]
+offset_left = 316.66666
+offset_top = 723.7395
+offset_right = 1274.1666
+offset_bottom = 773.7395
+theme_override_fonts/font = ExtResource("2_cjbdp")
+theme_override_font_sizes/font_size = 36
+autowrap_mode = 3
+
+[node name="Click To Go" type="Label" parent="Dialoguebox/Innerbox"]
+offset_left = 977.5
+offset_top = 915.9664
+offset_right = 1361.5
+offset_bottom = 967.9664
+theme_override_fonts/font = ExtResource("2_cjbdp")
+theme_override_font_sizes/font_size = 38
+text = "Press anything to continue.."
+
+[node name="ProfilePictureAly" type="Sprite2D" parent="Dialoguebox/Innerbox"]
+position = Vector2(290.8333, 388.65546)
+scale = Vector2(0.6, 0.8)
+texture = ExtResource("4_d2ywx")
+
+[node name="ProfilePictureNP" type="Sprite2D" parent="Dialoguebox/Innerbox"]
+position = Vector2(431.66663, 571.4286)
+scale = Vector2(0.6, 0.8)
+texture = ExtResource("5_8km1n")

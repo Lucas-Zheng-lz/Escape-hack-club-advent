@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bycqo2tek5g1w"]
+
+[ext_resource type="PackedScene" uid="uid://bsj14ke7s1w3y" path="res://scenes/starting_room.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://buboqdbt212rh" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://1rckdql81xq6" path="res://scenes/dialoguescene.tscn" id="2_0wfyh"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_sugp2")
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="StartingRoom" parent="Rooms" instance=ExtResource("1_o5qli")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Dialoguescene" parent="UI" instance=ExtResource("2_0wfyh")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
