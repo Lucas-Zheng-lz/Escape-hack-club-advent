@@ -20,7 +20,7 @@ This is just one artwork. Take a look at all the other ones in the GitHub files.
 
 ## Demo
 Try my game!:  
-**[Itch.io Project][(https://anolyies.itch.io/escape-hackclub-advent)**
+**[Itch.io Project](https://anolyies.itch.io/escape-hackclub-advent)**
 
 - **Game Engine:** Godot 4
 - **Programming Language:** GDScript
