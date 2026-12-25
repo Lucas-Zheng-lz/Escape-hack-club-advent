@@ -1,5 +1,6 @@
 #  Escape HackClub Advent
 <img width="996" height="567" alt="Room Two" src="https://github.com/user-attachments/assets/e096d766-9cff-4164-a869-4ea7a7a839a8" />
+
 ## What Is It
 
 Escape HackClub Advent is a mix of day 2 game dev and day 5 of Advent. It showcases some of my memories through Advent in a cool little game made in Godot!
