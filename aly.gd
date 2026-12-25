@@ -41,7 +41,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 					"Wait what? You want to escape?",
 					"Well if you want to escape go find the other guys in the meeting room. They have the key!",
 					"There might be a few obstacles in the way.",
-					"You'll need a key to leave.",
+					"You'll need a key and passcode to leave.",
 					"I don't recall where those are so, so good luck!"
 				]
 				

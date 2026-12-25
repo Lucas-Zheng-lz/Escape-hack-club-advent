@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://l3n8p5f4greh"]
+
+[ext_resource type="Texture2D" uid="uid://br04f2exiigrf" path="res://assets/artAssets/PureSky.png" id="1_esp12"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_yfimr"]
+
+[node name="Escapeddd" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.41970485, 0.41242284)
+texture = ExtResource("1_esp12")
+centered = false
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 333.0
+offset_top = 63.0
+offset_right = 3004.0
+offset_bottom = 200.0
+theme_override_fonts/font = ExtResource("2_yfimr")
+theme_override_font_sizes/font_size = 50
+text = "Congrats! You escaped Budget HackClub Advent HQ! Here's your night sky!"
+
+[node name="Label2" type="Label" parent="Label2"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 392.0
+offset_right = 5539.0
+offset_bottom = 799.0
+theme_override_fonts/font = ExtResource("2_yfimr")
+theme_override_font_sizes/font_size = 100
+text = "Thank you for playing!"

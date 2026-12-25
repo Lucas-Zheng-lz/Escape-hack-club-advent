@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://b66kosyidx4ci"]
+[gd_scene load_steps=5 format=3 uid="uid://b66kosyidx4ci"]
 
 [ext_resource type="Texture2D" uid="uid://dxnr5utloqs6i" path="res://assets/artAssets/Arcade Room.png" id="1_1uvle"]
 [ext_resource type="Script" uid="uid://bp0musp4e874w" path="res://scenes/sprite_2d.gd" id="2_6ipup"]
 [ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_enw7y"]
+[ext_resource type="Script" uid="uid://7rwru1dlcinw" path="res://scenes/arcademach.gd" id="4_fmq11"]
 
 [node name="arcade room" type="Node2D"]
 
@@ -18,8 +19,18 @@ offset_right = 928.0
 offset_bottom = 134.0
 theme_override_fonts/font = ExtResource("2_enw7y")
 theme_override_font_sizes/font_size = 64
-text = "You find a broken down arcade machine
+text = "It's Dark...
+As you walk in, the arcade machine boots up.
+Maybe playing a game will help with something?"
 
-Nothing Here Cause I ran out of time.
+[node name="Arcademach" type="Area2D" parent="."]
+script = ExtResource("4_fmq11")
 
-Click to return"
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Arcademach"]
+polygon = PackedVector2Array(1052, 645, 1055, 548, 991, 529, 994, 379, 935, 367, 778, 429, 784, 709, 903, 749)
+
+[node name="Highlight" type="Polygon2D" parent="Arcademach"]
+
+[connection signal="input_event" from="Arcademach" to="Arcademach" method="_on_input_event"]
+[connection signal="mouse_entered" from="Arcademach" to="Arcademach" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Arcademach" to="Arcademach" method="_on_mouse_exited"]

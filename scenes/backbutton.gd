@@ -6,6 +6,7 @@ var destination: PackedScene = load("res://scenes/starting_room.tscn")
 var destination2: PackedScene = load("res://scenes/room_2.tscn")
 var destination3: PackedScene = load("res://scenes/room_3.tscn")
 var destination4: PackedScene = load("res://scenes/room_4.tscn")
+var destination5: PackedScene = load("res://scenes/arcade_room.tscn")
 @onready var BackButtonsss: Control = $"../BackButtonsss"
 @onready var main = get_tree().current_scene
 
@@ -36,22 +37,26 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("Click"):
 		print("Test Click")
 		
+		highlight.hide()
 		var current_room = main.rooms.get_child(0)
-		if current_room.scene_file_path == "res://scenes/room_2.tscn":
-			highlight.hide()
-			get_tree().current_scene.change_room(destination)
-		
-		if current_room.scene_file_path == "res://scenes/room_3.tscn" or "res://scenes/room_4.tscn":
-			highlight.hide()
-			get_tree().current_scene.change_room(destination2)
-			
-		if current_room.scene_file_path == "res://scenes/arcade_room.tscn":
-			highlight.hide()
-			get_tree().current_scene.change_room(destination3)
-			
-		if current_room.scene_file_path == "res://scenes/lastroom.tscn":
-			highlight.hide()
-			get_tree().current_scene.change_room(destination4)
+		match current_room.scene_file_path:
+			"res://scenes/room_2.tscn":
+				main.change_room(destination)
+
+			"res://scenes/room_3.tscn", "res://scenes/room_4.tscn":
+				main.change_room(destination2)
+
+			"res://scenes/arcade_room.tscn":
+				main.change_room(destination2)
+
+			"res://scenes/lastroom.tscn":
+				main.change_room(destination2)
+
+			"res://scenes/arcadegame.tscn":
+				main.change_room(destination5)
+
+			"res://scenes/escape_screen.tscn":
+				main.change_room(destination)
 		
 
 

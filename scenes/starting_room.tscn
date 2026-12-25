@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bsj14ke7s1w3y"]
+[gd_scene load_steps=7 format=3 uid="uid://bsj14ke7s1w3y"]
 
 [ext_resource type="Texture2D" uid="uid://w3dvtu5pdthu" path="res://assets/artAssets/Starting Room.png" id="1_ehs05"]
+[ext_resource type="Script" uid="uid://iymemyhtacjr" path="res://scenes/background.gd" id="2_7hvcc"]
 [ext_resource type="Script" uid="uid://t70x68jx5dxy" path="res://aly.gd" id="2_gybe8"]
 [ext_resource type="Script" uid="uid://o8p2dpiwwlel" path="res://scenes/paper.gd" id="3_ehs05"]
 [ext_resource type="Script" uid="uid://cxgdues2g1rfb" path="res://scenes/door.gd" id="4_saf7f"]
+[ext_resource type="Script" uid="uid://bjim01qfiyi5d" path="res://scenes/latch.gd" id="6_oaisi"]
 
 [node name="StartingRoom" type="Node2D"]
 
@@ -11,6 +13,7 @@
 scale = Vector2(0.964, 0.952)
 texture = ExtResource("1_ehs05")
 centered = false
+script = ExtResource("2_7hvcc")
 
 [node name="Interact" type="Node" parent="."]
 
@@ -38,6 +41,14 @@ polygon = PackedVector2Array(496, 523, 483, 47, 719, 39, 716, 483)
 
 [node name="Highlight3" type="Polygon2D" parent="Interact/Door"]
 
+[node name="Latch" type="Area2D" parent="."]
+script = ExtResource("6_oaisi")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Latch"]
+polygon = PackedVector2Array(1047, 510, 1151, 468, 1292, 528, 1188, 588)
+
+[node name="Highlight4" type="Polygon2D" parent="Latch"]
+
 [connection signal="input_event" from="Interact/Aly" to="Interact/Aly" method="_on_input_event"]
 [connection signal="mouse_entered" from="Interact/Aly" to="Interact/Aly" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Interact/Aly" to="Interact/Aly" method="_on_mouse_exited"]
@@ -47,3 +58,6 @@ polygon = PackedVector2Array(496, 523, 483, 47, 719, 39, 716, 483)
 [connection signal="input_event" from="Interact/Door" to="Interact/Door" method="_on_input_event"]
 [connection signal="mouse_entered" from="Interact/Door" to="Interact/Door" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Interact/Door" to="Interact/Door" method="_on_mouse_exited"]
+[connection signal="input_event" from="Latch" to="Latch" method="_on_input_event"]
+[connection signal="mouse_entered" from="Latch" to="Latch" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Latch" to="Latch" method="_on_mouse_exited"]

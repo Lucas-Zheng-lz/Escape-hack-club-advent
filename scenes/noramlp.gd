@@ -32,7 +32,8 @@ func _on_mouse_exited() -> void:
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("Click"):
 		print("Test Click")
-		
+		var main = get_tree().current_scene
+		main.starting_room_changed = true
 		get_tree().current_scene.dialogueoption = 1
 		highlight.hide()
 		get_tree().current_scene.show_dialogue(
@@ -43,6 +44,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 				"You need a key to escape?",
 				"We don't have it, Aly must've lied to you. He probably has it.",
 				"Go back and ask him.",
+				"I'll open the escape latch in Aly's room for you.",
 				"Btw we just finished HackClub Advent. Uhhh, the reviewing is going great!",
 				"We only got a 10 left to review. Just ignore what's look behind me."
 			],

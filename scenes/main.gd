@@ -13,16 +13,20 @@ extends Node2D
 @onready var Backbutton: Area2D = $UI/BackButton/Backbutton
 @onready var needkey: Control = $UI/needkey
 @onready var masterkey: Control = $UI/Masterkey
+@onready var incorrect_password: Control = $"UI/Incorrect Password"
 
 var lightbulb = 0
 var key = 0
 var dialogueoption = 0
 var completekey = 0
+var arcade_completed: bool = false
+var starting_room_changed: bool = false
+var Aly_dialogue_complete: bool = false
 
 var transitiontime = false
 # Called when the node enterss the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -46,6 +50,10 @@ func show_key():
 	if not foundkey.visible:
 		foundkey.show_key()
 		
+func incorrect():
+	if not incorrect_password.visible:
+		incorrect_password.incorrect()
+		
 func show_need():
 	if not needkey.visible:
 		needkey.need_key()
@@ -53,6 +61,8 @@ func show_need():
 func master_key():
 	if not masterkey.visible:
 		masterkey.master_key()
+		Aly_dialogue_complete = true
+		
 		
 func found_key():
 	if not foundkeyfr.visible:
@@ -120,3 +130,4 @@ func _switch_room(destination: PackedScene):
 	
 	transition.hide()
 	transitiontime = false
+	

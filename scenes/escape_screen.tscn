@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3 uid="uid://b82vscxke2hpk"]
+
+[ext_resource type="Script" uid="uid://tj1adh851tvr" path="res://scenes/escape_screen.gd" id="1_gjwmd"]
+[ext_resource type="Texture2D" uid="uid://brqfxmvkgwtso" path="res://assets/artAssets/Import pass code layer.png" id="1_sgwcy"]
+[ext_resource type="Texture2D" uid="uid://dodv0oquhdgad" path="res://assets/artAssets/Passcode.png" id="2_gjwmd"]
+
+[node name="EscapeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gjwmd")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_sgwcy")
+centered = false
+
+[node name="Panel" type="Sprite2D" parent="."]
+texture = ExtResource("2_gjwmd")
+centered = false
+
+[node name="Buttons" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="button1" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(769, 370, 762, 507, 926, 507, 933, 361)
+
+[node name="button2" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(944, 363, 933, 498, 1146, 500, 1146, 361)
+
+[node name="button3" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(1167, 358, 1166, 491, 1304, 491, 1314, 363)
+
+[node name="button4" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(756, 524, 758, 663, 914, 657, 919, 528)
+
+[node name="button5" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(948, 519, 942, 652, 1130, 647, 1141, 523)
+
+[node name="button6" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(1171, 523, 1162, 650, 1307, 656, 1306, 523)
+
+[node name="button7" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(769, 693, 770, 847, 902, 842, 907, 700)
+
+[node name="button8" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(958, 702, 958, 849, 1119, 850, 1127, 698)
+
+[node name="button9" type="Polygon2D" parent="Buttons"]
+polygon = PackedVector2Array(1174, 695, 1171, 847, 1300, 850, 1304, 682)
