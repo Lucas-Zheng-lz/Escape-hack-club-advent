@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3 uid="uid://bycqo2tek5g1w"]
+
+[ext_resource type="PackedScene" uid="uid://bsj14ke7s1w3y" path="res://scenes/starting_room.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://buboqdbt212rh" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://1rckdql81xq6" path="res://scenes/dialoguescene.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cb4khbq7tdmj5" path="res://scenes/viewpaper.tscn" id="4_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://cac2oiath1mx6" path="res://SFX/Footsteps.mp3" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dnlocn663phtb" path="res://scenes/polaroid.tscn" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://clob7jk1djido" path="res://scenes/foundnothing.tscn" id="7_tipki"]
+[ext_resource type="PackedScene" uid="uid://bj8qs0xjk7lov" path="res://scenes/foundkey.tscn" id="8_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cb3x2gsntd2em" path="res://scenes/foundkeyfr.tscn" id="8_choun"]
+[ext_resource type="Script" uid="uid://dwk7jdj7tqtni" path="res://scenes/control.gd" id="9_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://bjjkj7bycfw5l" path="res://assets/artAssets/Backarrow.png" id="9_ya4ey"]
+[ext_resource type="Script" uid="uid://bdq5kmt8kamv7" path="res://scenes/backbutton.gd" id="10_eb6dy"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_sugp2")
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="StartingRoom" parent="Rooms" instance=ExtResource("1_o5qli")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Dialoguescene" parent="UI" instance=ExtResource("2_0wfyh")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Viewpaper" parent="UI" instance=ExtResource("4_jyhfs")]
+
+[node name="Transition" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Polaroid" parent="UI" instance=ExtResource("6_tipki")]
+
+[node name="Foundnothing" parent="UI" instance=ExtResource("7_tipki")]
+
+[node name="foundkey" parent="UI" instance=ExtResource("8_85g3d")]
+
+[node name="foundkeyfr" parent="UI" instance=ExtResource("8_choun")]
+
+[node name="BackButton" type="Node" parent="UI"]
+
+[node name="Control" type="Control" parent="UI/BackButton"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_eb6dy")
+
+[node name="Backbutton" type="Sprite2D" parent="UI/BackButton/Control"]
+modulate = Color(1, 1, 1, 0.30980393)
+position = Vector2(920, 1004.99994)
+scale = Vector2(0.41984752, 0.26808482)
+texture = ExtResource("9_ya4ey")
+centered = false
+
+[node name="Backbutton" type="Area2D" parent="UI/BackButton"]
+script = ExtResource("10_eb6dy")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="UI/BackButton/Backbutton"]
+polygon = PackedVector2Array(1921, 1004, -5, 1002, 0, 1082, 1918, 1082)
+
+[node name="Highlight" type="Polygon2D" parent="UI/BackButton/Backbutton"]
+color = Color(1, 1, 1, 0.5137255)
+
+[node name="Footsteps" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_tbgi4")
+
+[connection signal="input_event" from="UI/BackButton/Backbutton" to="UI/BackButton/Backbutton" method="_on_input_event"]
+[connection signal="mouse_entered" from="UI/BackButton/Backbutton" to="UI/BackButton/Backbutton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="UI/BackButton/Backbutton" to="UI/BackButton/Backbutton" method="_on_mouse_exited"]
+[connection signal="mouse_exited" from="UI/BackButton/Backbutton" to="UI/BackButton/Control" method="_on_backbutton_mouse_exited"]

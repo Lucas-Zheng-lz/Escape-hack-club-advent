@@ -1,5 +1,6 @@
 extends Control
 
+signal dialogue_finished
 @onready var dialoguebox: Sprite2D = $Dialoguebox
 @onready var profile_picture_aly: Sprite2D = $Dialoguebox/Innerbox/ProfilePictureAly
 @onready var profile_picture_np: Sprite2D = $Dialoguebox/Innerbox/ProfilePictureNP
@@ -28,17 +29,18 @@ func start_dialogue(person, lines):
 	dialogue_text.text = dialogue_lines[current_line]
 	
 func set_person(person):
-	dialogue_name_aly.visible = person == dialogue_name_aly.text
-	dialogue_name_norma_person_543l.visible = person == dialogue_name_norma_person_543l.text
-	
-	profile_picture_aly.visible = dialogue_name_aly.visible
-	profile_picture_np.visible = dialogue_name_norma_person_543l.visible
+	dialogue_name_aly.visible = person == "Aly"
+	dialogue_name_norma_person_543l.visible = person == "NormalPerson"
+
+	profile_picture_aly.visible = person == "Aly"
+	profile_picture_np.visible = person == "NormalPerson"
 	
 func next_line():
 	current_line += 1
 	
 	if current_line >= dialogue_lines.size():
 		hide()
+		dialogue_finished.emit()
 		return
 	else:
 		dialogue_text.text = dialogue_lines[current_line]

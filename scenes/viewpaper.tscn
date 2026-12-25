@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3 uid="uid://cb4khbq7tdmj5"]
+
+[ext_resource type="Texture2D" uid="uid://wqg8jmdrsq86" path="res://assets/artAssets/Paper Object.png" id="1_8o4iu"]
+[ext_resource type="Script" uid="uid://b50ixbd6hqto" path="res://scenes/viewpaper.gd" id="1_b83uw"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_b83uw"]
+
+[node name="Viewpaper" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_b83uw")
+
+[node name="Paperimg" type="Sprite2D" parent="."]
+texture = ExtResource("1_8o4iu")
+centered = false
+offset = Vector2(0, -100)
+
+[node name="Text" type="Label" parent="Paperimg"]
+offset_left = 674.0
+offset_top = 150.0
+offset_right = 1350.0
+offset_bottom = 975.0
+theme_override_colors/font_color = Color(0.2436071, 0.11042378, 0.013020933, 1)
+theme_override_fonts/font = ExtResource("2_b83uw")
+theme_override_font_sizes/font_size = 48
+text = "Hello and welcome to Escape HackClub Advent!
+
+Here I'll share some of my memories thorugh HackClub Advent with you (Combination of day 2 and 5).
+
+
+
+If you're stuck at any point feel free to ask for help in my slack channel #divine-orchestra. GOOD LUCK!"
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Text3" type="Label" parent="Paperimg"]
+offset_left = 633.0
+offset_top = 982.0
+offset_right = 1309.0
+offset_bottom = 1807.0
+theme_override_colors/font_color = Color(0.2436071, 0.11042378, 0.013020933, 1)
+theme_override_fonts/font = ExtResource("2_b83uw")
+theme_override_font_sizes/font_size = 26
+text = "Press Any Key To Escape"
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Text2" type="Label" parent="Paperimg"]
+offset_left = 676.0
+offset_top = 520.0
+offset_right = 1352.0
+offset_bottom = 1345.0
+theme_override_colors/font_color = Color(0.96862745, 0.101960786, 0.39215687, 1)
+theme_override_fonts/font = ExtResource("2_b83uw")
+theme_override_font_sizes/font_size = 48
+text = "
+Start by talking to Aly sitting in the chair."
+autowrap_mode = 3

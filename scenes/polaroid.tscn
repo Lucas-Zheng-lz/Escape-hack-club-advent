@@ -1,0 +1,96 @@
+[gd_scene load_steps=8 format=3 uid="uid://dnlocn663phtb"]
+
+[ext_resource type="Script" uid="uid://0fa4c872wj72" path="res://scenes/polaroid.gd" id="1_mo0ir"]
+[ext_resource type="Texture2D" uid="uid://crp7cktqhxnep" path="res://assets/artAssets/Polaroid.png" id="1_ogpdo"]
+[ext_resource type="Texture2D" uid="uid://c56u00b0g8cd7" path="res://assets/artAssets/HackClub melody.png" id="2_mo0ir"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="3_mwpw1"]
+[ext_resource type="Texture2D" uid="uid://cee8anhietkt1" path="res://assets/artAssets/Orpheus Normal.png" id="5_mwpw1"]
+[ext_resource type="Texture2D" uid="uid://ddpvm6wv0r563" path="res://assets/artAssets/Screenshot 2026-12-17 090823.png" id="6_n0xpt"]
+[ext_resource type="Texture2D" uid="uid://kor1e5oxw6hl" path="res://assets/artAssets/Cronio.png" id="7_qhern"]
+
+[node name="Polaroid" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mo0ir")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ogpdo")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(1000, 526.00006)
+scale = Vector2(0.23350005, 0.24300002)
+texture = ExtResource("2_mo0ir")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.034375
+anchor_top = -0.017592592
+anchor_right = 0.040104166
+anchor_bottom = 0.06944445
+offset_left = 757.0
+offset_top = 864.0
+offset_right = 1243.0
+offset_bottom = 908.0
+theme_override_colors/font_color = Color(0.4772082, 0.24583164, 0.14110363, 1)
+theme_override_fonts/font = ExtResource("3_mwpw1")
+theme_override_font_sizes/font_size = 32
+text = "Cool pfp I made for my bot during Advent! (Her name is Melody!). Check her out at #divine-orchestra"
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(857, 335)
+texture = ExtResource("5_mwpw1")
+centered = false
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 696.0
+offset_top = 869.0
+offset_right = 1278.0
+offset_bottom = 913.0
+theme_override_colors/font_color = Color(0.4772082, 0.24583164, 0.14110363, 1)
+theme_override_fonts/font = ExtResource("3_mwpw1")
+theme_override_font_sizes/font_size = 32
+text = "I made Santorpehus for my godot flappy bird game"
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(780.99994, 330.00003)
+scale = Vector2(0.39963168, 0.39487872)
+texture = ExtResource("6_n0xpt")
+centered = false
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 696.0
+offset_top = 869.0
+offset_right = 1278.0
+offset_bottom = 913.0
+theme_override_colors/font_color = Color(0.4772082, 0.24583164, 0.14110363, 1)
+theme_override_fonts/font = ExtResource("3_mwpw1")
+theme_override_font_sizes/font_size = 32
+text = "My card for day 3 of Advent"
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(696, 221.00003)
+scale = Vector2(0.3, 0.297)
+texture = ExtResource("7_qhern")
+centered = false
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 856.0
+offset_right = 1302.0
+offset_bottom = 947.0
+theme_override_colors/font_color = Color(0.4772082, 0.24583164, 0.14110363, 1)
+theme_override_fonts/font = ExtResource("3_mwpw1")
+theme_override_font_sizes/font_size = 32
+text = "This was my crow PCB design for when we created PCB ornaments. (Colored Vers.)"
+autowrap_mode = 3

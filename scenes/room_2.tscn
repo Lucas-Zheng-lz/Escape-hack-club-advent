@@ -1,0 +1,97 @@
+[gd_scene load_steps=9 format=3 uid="uid://b26n1be7nv5ak"]
+
+[ext_resource type="Texture2D" uid="uid://3n81sxkygcf1" path="res://assets/artAssets/Room Two.png" id="1_w0ydv"]
+[ext_resource type="Script" uid="uid://k185tqd3g6ib" path="res://scenes/door_1.gd" id="2_ktm03"]
+[ext_resource type="Script" uid="uid://de28g1h388tlq" path="res://scenes/door_2.gd" id="3_4et86"]
+[ext_resource type="Script" uid="uid://j14jw67l32gn" path="res://scenes/envelope.gd" id="4_ktm03"]
+[ext_resource type="Script" uid="uid://crummi2bxuj6t" path="res://scenes/drawer_1.gd" id="5_lsxps"]
+[ext_resource type="Script" uid="uid://cr0bjsux0wkye" path="res://scenes/drawer_2.gd" id="6_63qte"]
+[ext_resource type="Script" uid="uid://p1dkmp4nxqvt" path="res://scenes/drawer_3.gd" id="7_flmds"]
+[ext_resource type="Script" uid="uid://cybsodtbnmmtd" path="res://scenes/orpheus.gd" id="8_hbe2o"]
+
+[node name="Room2" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(0.964, 0.952)
+texture = ExtResource("1_w0ydv")
+centered = false
+
+[node name="Interact" type="Node" parent="."]
+
+[node name="Door1" type="Area2D" parent="Interact"]
+script = ExtResource("2_ktm03")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Door1"]
+polygon = PackedVector2Array(1797, 365, 1779, 928, 1924, 1074, 1924, 399)
+
+[node name="Highlight" type="Polygon2D" parent="Interact/Door1"]
+
+[node name="Door2" type="Area2D" parent="Interact"]
+script = ExtResource("3_4et86")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Door2"]
+polygon = PackedVector2Array(129, 975, 285, 876, 287, 421, 106, 449)
+
+[node name="Highlight1" type="Polygon2D" parent="Interact/Door2"]
+
+[node name="Envelope" type="Area2D" parent="Interact"]
+script = ExtResource("4_ktm03")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Envelope"]
+polygon = PackedVector2Array(420, 633, 424, 624, 462, 623, 463, 635)
+
+[node name="Highlight2" type="Polygon2D" parent="Interact/Envelope"]
+
+[node name="Drawer1" type="Area2D" parent="Interact"]
+script = ExtResource("5_lsxps")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Interact/Drawer1"]
+polygon = PackedVector2Array(359, 650, 927, 657, 927, 827, 363, 822)
+
+[node name="Highlight3" type="Polygon2D" parent="Interact/Drawer1"]
+
+[node name="Drawer2" type="Area2D" parent="Interact"]
+script = ExtResource("6_63qte")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Drawer2"]
+polygon = PackedVector2Array(1321, 640, 1682, 640, 1684, 819, 1325, 819)
+
+[node name="Highlight4" type="Polygon2D" parent="Interact/Drawer2"]
+
+[node name="Drawer3" type="Area2D" parent="Interact"]
+script = ExtResource("7_flmds")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Drawer3"]
+polygon = PackedVector2Array(347, 41, 877, 47, 880, 133, 352, 141)
+
+[node name="Highlight5" type="Polygon2D" parent="Interact/Drawer3"]
+
+[node name="Orpheus" type="Area2D" parent="Interact"]
+script = ExtResource("8_hbe2o")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Orpheus"]
+polygon = PackedVector2Array(1120, 81, 1141, 83, 1143, 91, 1139, 93, 1139, 98, 1141, 103, 1144, 106, 1144, 110, 1140, 127, 1114, 123, 1114, 98, 1117, 101, 1119, 104, 1122, 100, 1127, 91, 1126, 84, 1122, 84, 1119, 84)
+
+[node name="Highlight6" type="Polygon2D" parent="Interact/Orpheus"]
+
+[connection signal="input_event" from="Interact/Door1" to="Interact/Door1" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Door1" to="Interact/Door1" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Door1" to="Interact/Door1" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Door2" to="Interact/Door2" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Door2" to="Interact/Door2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Door2" to="Interact/Door2" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Envelope" to="Interact/Envelope" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Envelope" to="Interact/Envelope" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Envelope" to="Interact/Envelope" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Drawer1" to="Interact/Drawer1" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Drawer1" to="Interact/Drawer1" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Drawer1" to="Interact/Drawer1" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Drawer2" to="Interact/Drawer2" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Drawer2" to="Interact/Drawer2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Drawer2" to="Interact/Drawer2" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Drawer3" to="Interact/Drawer3" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Drawer3" to="Interact/Drawer3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Drawer3" to="Interact/Drawer3" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Orpheus" to="Interact/Orpheus" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Orpheus" to="Interact/Orpheus" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Orpheus" to="Interact/Orpheus" method="_on_mouse_exited"]

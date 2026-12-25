@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://b66kosyidx4ci"]
+
+[ext_resource type="Texture2D" uid="uid://dxnr5utloqs6i" path="res://assets/artAssets/Arcade Room.png" id="1_1uvle"]
+[ext_resource type="Script" uid="uid://bp0musp4e874w" path="res://scenes/sprite_2d.gd" id="2_6ipup"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_enw7y"]
+
+[node name="arcade room" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_1uvle")
+centered = false
+script = ExtResource("2_6ipup")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 69.0
+offset_top = 47.0
+offset_right = 928.0
+offset_bottom = 134.0
+theme_override_fonts/font = ExtResource("2_enw7y")
+theme_override_font_sizes/font_size = 64
+text = "You find a broken down arcade machine
+
+Nothing Here Cause I ran out of time.
+
+Click to return"

@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://cb3x2gsntd2em"]
+
+[ext_resource type="Script" uid="uid://bivldd05fvsju" path="res://scenes/foundkeyfr.gd" id="1_ghi58"]
+[ext_resource type="Texture2D" uid="uid://cc05sp5bknhxk" path="res://assets/artAssets/Slef Dialogue.png" id="1_jbgce"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_ghi58"]
+
+[node name="foundkeyfr" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ghi58")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-31, -75)
+texture = ExtResource("1_jbgce")
+centered = false
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 553.0
+offset_top = 925.0
+offset_right = 1445.0
+offset_bottom = 980.0
+theme_override_fonts/font = ExtResource("2_ghi58")
+theme_override_font_sizes/font_size = 40
+text = "You have found an almost master key! Where could this lead...."

@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://dg1dke8ty52fm"]
+
+[ext_resource type="Texture2D" uid="uid://3ng3jaqdadb8" path="res://assets/artAssets/No Light Room.png" id="1_1nud3"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_pmnxm"]
+[ext_resource type="Script" uid="uid://drkovt0ypyk3s" path="res://scenes/lightbulb.gd" id="3_rjoje"]
+
+[node name="room3" type="Node2D"]
+
+[node name="Nolight" type="Sprite2D" parent="."]
+texture = ExtResource("1_1nud3")
+centered = false
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 29.0
+offset_top = 1021.0
+offset_right = 1110.0
+offset_bottom = 1288.0
+theme_override_fonts/font = ExtResource("2_pmnxm")
+theme_override_font_sizes/font_size = 32
+text = "Click to go back"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 818.0
+offset_top = 751.0
+offset_right = 1899.0
+offset_bottom = 1030.0
+theme_override_fonts/font = ExtResource("2_pmnxm")
+theme_override_font_sizes/font_size = 32
+text = "You walk into the dark room.
+
+Theres no light bulb.
+
+If I have a light bulb I should place it
+here."
+
+[node name="Lightbulb" type="Area2D" parent="."]
+script = ExtResource("3_rjoje")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Lightbulb"]
+polygon = PackedVector2Array(1053, 693, 1074, 631, 1063, 556, 1044, 524, 1037, 405, 1004, 383, 967, 398, 954, 522, 923, 576, 912, 655, 939, 701, 998, 719, 1045, 702)
+
+[node name="highlight" type="Polygon2D" parent="Lightbulb"]
+
+[connection signal="input_event" from="Lightbulb" to="Lightbulb" method="_on_input_event"]
+[connection signal="mouse_entered" from="Lightbulb" to="Lightbulb" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Lightbulb" to="Lightbulb" method="_on_mouse_exited"]

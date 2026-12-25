@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://cn7u5ulyfsf3g"]
+
+[ext_resource type="Script" uid="uid://f8ay7vxl2bti" path="res://scenes/masterley.gd" id="1_4i058"]
+[ext_resource type="Texture2D" uid="uid://cc05sp5bknhxk" path="res://assets/artAssets/Slef Dialogue.png" id="1_h5jha"]
+[ext_resource type="FontFile" uid="uid://l2r76f6bw6g1" path="res://fonts/PatrickHand-Regular.ttf" id="2_4i058"]
+
+[node name="Masterkey" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4i058")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-31, -75)
+texture = ExtResource("1_h5jha")
+centered = false
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 925.0
+offset_right = 1475.0
+offset_bottom = 980.0
+theme_override_fonts/font = ExtResource("2_4i058")
+theme_override_font_sizes/font_size = 40
+text = "You found the key to the exit of Budget Advent HQ!"

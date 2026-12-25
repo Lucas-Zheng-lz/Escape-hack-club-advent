@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsj14ke7s1w3y"]
+
+[ext_resource type="Texture2D" uid="uid://w3dvtu5pdthu" path="res://assets/artAssets/Starting Room.png" id="1_ehs05"]
+[ext_resource type="Script" uid="uid://t70x68jx5dxy" path="res://aly.gd" id="2_gybe8"]
+[ext_resource type="Script" uid="uid://o8p2dpiwwlel" path="res://scenes/paper.gd" id="3_ehs05"]
+
+[node name="StartingRoom" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(0.964, 0.952)
+texture = ExtResource("1_ehs05")
+centered = false
+
+[node name="Aly" type="Area2D" parent="."]
+script = ExtResource("2_gybe8")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Aly"]
+polygon = PackedVector2Array(1691, 94, 1702, 112, 1699, 178, 1692, 182, 1686, 181, 1683, 200, 1661, 225, 1660, 258, 1706, 307, 1743, 341, 1752, 374, 1749, 447, 1670, 629, 1633, 777, 1677, 889, 1676, 903, 1655, 926, 1636, 926, 1600, 953, 1565, 955, 1539, 951, 1522, 930, 1475, 920, 1427, 826, 1255, 821, 1252, 794, 1285, 777, 1319, 680, 1317, 551, 1366, 377, 1435, 333, 1545, 263, 1588, 254, 1591, 249, 1561, 211, 1552, 170, 1532, 162, 1532, 137, 1537, 121, 1536, 107, 1547, 92, 1581, 52, 1645, 34, 1703, 57, 1709, 72, 1697, 85, 1683, 84, 1683, 97)
+
+[node name="Highlight" type="Polygon2D" parent="Aly"]
+
+[node name="Paper" type="Area2D" parent="."]
+script = ExtResource("3_ehs05")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Paper"]
+polygon = PackedVector2Array(888, 1012, 896, 870, 755, 873, 698, 1007)
+
+[node name="Highlight2" type="Polygon2D" parent="Paper"]
+
+[connection signal="input_event" from="Aly" to="Aly" method="_on_input_event"]
+[connection signal="mouse_entered" from="Aly" to="Aly" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Aly" to="Aly" method="_on_mouse_exited"]

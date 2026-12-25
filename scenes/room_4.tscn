@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://dj6184emqg778"]
+
+[ext_resource type="Texture2D" uid="uid://bouxq68gpdp71" path="res://assets/artAssets/Before Meeting Room.png" id="1_dbpl5"]
+[ext_resource type="Script" uid="uid://cu8edcp4ubbs7" path="res://scenes/actualdoor.gd" id="2_5d4n5"]
+[ext_resource type="Script" uid="uid://c7106s01lwub3" path="res://scenes/key.gd" id="2_6eqho"]
+[ext_resource type="Script" uid="uid://bi888oefeyesv" path="res://scenes/newdoor.gd" id="2_ccapj"]
+[ext_resource type="Script" uid="uid://bjcnptb4cpj2v" path="res://scenes/crow.gd" id="4_5d4n5"]
+
+[node name="room4" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_dbpl5")
+centered = false
+
+[node name="Interact" type="Node" parent="."]
+
+[node name="Key" type="Area2D" parent="Interact"]
+script = ExtResource("2_6eqho")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Key"]
+polygon = PackedVector2Array(352, 869, 359, 871, 368, 865, 370, 859, 385, 841, 392, 831, 389, 830, 386, 832, 385, 831, 385, 833, 380, 834, 378, 836, 382, 838, 374, 846, 369, 843, 367, 846, 370, 848, 366, 852, 356, 854, 351, 865)
+
+[node name="Highlight2" type="Polygon2D" parent="Interact/Key"]
+
+[node name="Actualdoor" type="Area2D" parent="Interact"]
+script = ExtResource("2_5d4n5")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Actualdoor"]
+polygon = PackedVector2Array(1039, 527, 1038, 259, 888, 256, 890, 524)
+
+[node name="Highlight" type="Polygon2D" parent="Interact/Actualdoor"]
+
+[node name="Crow" type="Area2D" parent="Interact"]
+script = ExtResource("4_5d4n5")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Crow"]
+polygon = PackedVector2Array(191, 473, 197, 460, 203, 460, 215, 463, 222, 463, 223, 467, 215, 474, 215, 477, 230, 482, 244, 507, 242, 510, 241, 508, 240, 514, 233, 507, 228, 508, 229, 504, 223, 506, 217, 514, 216, 513, 214, 513, 215, 511, 218, 510, 221, 505, 209, 497, 200, 484, 196, 477, 198, 474, 195, 471, 193, 474)
+
+[node name="Highlight3" type="Polygon2D" parent="Interact/Crow"]
+
+[node name="Newdoor" type="Area2D" parent="Interact"]
+script = ExtResource("2_ccapj")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interact/Newdoor"]
+polygon = PackedVector2Array(750, 431, 763, 417, 789, 420, 764, 444, 737, 436, 761, 419)
+
+[node name="Highlight1" type="Polygon2D" parent="Interact/Newdoor"]
+
+[connection signal="input_event" from="Interact/Key" to="Interact/Key" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Key" to="Interact/Key" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Key" to="Interact/Key" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Actualdoor" to="Interact/Actualdoor" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Actualdoor" to="Interact/Actualdoor" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Actualdoor" to="Interact/Actualdoor" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Crow" to="Interact/Crow" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Crow" to="Interact/Crow" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Crow" to="Interact/Crow" method="_on_mouse_exited"]
+[connection signal="input_event" from="Interact/Newdoor" to="Interact/Newdoor" method="_on_input_event"]
+[connection signal="mouse_entered" from="Interact/Newdoor" to="Interact/Newdoor" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Interact/Newdoor" to="Interact/Newdoor" method="_on_mouse_exited"]
